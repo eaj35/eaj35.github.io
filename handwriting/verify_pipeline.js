@@ -4,7 +4,7 @@
 const fs = require('fs');
 const vm = require('vm');
 
-const html = fs.readFileSync('index.html', 'utf8');
+const html = fs.readFileSync(process.argv[2] || 'index.html', 'utf8');
 const payload = html.match(/<script id="payload" type="application\/json">([\s\S]*?)<\/script>/)[1];
 const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 const mainJS = scripts.find(s => s.includes('function predict(x)'));
